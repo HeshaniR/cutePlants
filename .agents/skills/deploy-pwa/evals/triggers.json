@@ -1,0 +1,66 @@
+{
+  "skill": "deploy-pwa",
+  "description": "Trigger evaluation dataset for deploy-pwa skill",
+  "cases": [
+    {
+      "id": "dp-pos-1",
+      "prompt": "Deploy CutePlants to Netlify so I can install it on my phone",
+      "should_trigger": true,
+      "rationale": "Explicit deployment request for mobile PWA install"
+    },
+    {
+      "id": "dp-pos-2",
+      "prompt": "Bump the service worker cache version and rebuild dist for release",
+      "should_trigger": true,
+      "rationale": "Service worker cache bump + production build"
+    },
+    {
+      "id": "dp-pos-3",
+      "prompt": "My phone is still showing the old cached version — prepare a fresh PWA release",
+      "should_trigger": true,
+      "rationale": "Cache-busting PWA release procedure"
+    },
+    {
+      "id": "dp-pos-4",
+      "prompt": "Publish the latest CutePlants build over HTTPS on Cloudflare Pages",
+      "should_trigger": true,
+      "rationale": "HTTPS static PWA deployment"
+    },
+    {
+      "id": "dp-pos-5",
+      "prompt": "Help me ship the updated dist folder to production",
+      "should_trigger": true,
+      "rationale": "Production release of dist folder"
+    },
+    {
+      "id": "dp-neg-1",
+      "prompt": "Start the local dev server so I can check localhost:5173",
+      "should_trigger": false,
+      "rationale": "Local dev preview, not production PWA deployment"
+    },
+    {
+      "id": "dp-neg-2",
+      "prompt": "Run the unit tests and Playwright responsive tests",
+      "should_trigger": false,
+      "rationale": "Testing / release-check, not deployment"
+    },
+    {
+      "id": "dp-neg-3",
+      "prompt": "Fix the plant card spacing on tablet screens",
+      "should_trigger": false,
+      "rationale": "UI styling fix (pwa-mobile-ux)"
+    },
+    {
+      "id": "dp-neg-4",
+      "prompt": "Add a delivery helper who earns Rs. 200 per sale",
+      "should_trigger": false,
+      "rationale": "Business/accounting feature (nursery-accounting)"
+    },
+    {
+      "id": "dp-neg-5",
+      "prompt": "Export my sales history to CSV",
+      "should_trigger": false,
+      "rationale": "In-app user action, not deploying the app"
+    }
+  ]
+}

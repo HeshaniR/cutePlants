@@ -1,0 +1,37 @@
+{
+  "skill": "nursery-accounting",
+  "evals": [
+    {
+      "id": "na-eval-1",
+      "prompt": "Add support for tracking a plant discount field on sales while preserving exact accounting balance.",
+      "expected_steps": [
+        "Read references/accounting-rules.md",
+        "Preserve salePrice = materialReimbursement + totalHelperShares + ownerNetProfit invariant",
+        "Ensure unlimited HelperAllocation[] array is preserved without hardcoding helper roles",
+        "Add safe defaults in normalizeDataset() so existing v1 and v2 backups still restore",
+        "Run npm.cmd test and add unit tests in src/utils/profit.test.ts"
+      ],
+      "assertions": [
+        "No hardcoded planter/sales helper fields reintroduced",
+        "Compost and stones remain bulk-only expenses",
+        "All existing v1 and v2 backup tests continue passing",
+        "npm.cmd test passes with 0 failures"
+      ]
+    },
+    {
+      "id": "na-eval-2",
+      "prompt": "Add a new bulk expense category 'transport' and ensure CSV export stays protected against formula injection.",
+      "expected_steps": [
+        "Include 'transport' in BULK_SUPPLY_CATEGORIES so it deducts from Business Net Profit",
+        "Whitelist 'transport' in normalizeDataset()",
+        "Ensure buildSuppliesCsvString uses escapeCsv() with neutralizeCsvFormula()",
+        "Run npm.cmd test to verify profit.test.ts and security.test.ts pass"
+      ],
+      "assertions": [
+        "isBulkSupplyCategory('transport') returns true",
+        "calculateBusinessNetProfit deducts transport expenses",
+        "CSV formula injection tests still pass"
+      ]
+    }
+  ]
+}

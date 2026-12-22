@@ -1,0 +1,30 @@
+{
+  "skill": "deploy-pwa",
+  "evals": [
+    {
+      "id": "dp-eval-1",
+      "prompt": "Prepare a new production PWA build with a bumped service worker cache version.",
+      "expected_steps": [
+        "Run bump-sw-cache.mjs --dry-run or bump-sw-cache.mjs to increment CACHE_NAME in public/sw.js",
+        "Run npm.cmd run build",
+        "Verify dist/sw.js contains the incremented CACHE_NAME"
+      ],
+      "assertions": [
+        "public/sw.js CACHE_NAME incremented by exactly 1",
+        "dist/sw.js matches public/sw.js cache version",
+        "dist/index.html contains production CSP header"
+      ]
+    },
+    {
+      "id": "dp-eval-2",
+      "prompt": "Test the service worker cache bump script without modifying public/sw.js.",
+      "expected_steps": [
+        "Run node .agents/skills/deploy-pwa/scripts/bump-sw-cache.mjs --dry-run"
+      ],
+      "assertions": [
+        "Outputs current -> next version preview",
+        "Leaves public/sw.js unmodified"
+      ]
+    }
+  ]
+}

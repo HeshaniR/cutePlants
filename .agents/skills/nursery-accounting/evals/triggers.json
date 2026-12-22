@@ -1,0 +1,66 @@
+{
+  "skill": "nursery-accounting",
+  "description": "Trigger evaluation dataset for nursery-accounting skill",
+  "cases": [
+    {
+      "id": "na-pos-1",
+      "prompt": "Add a bonus tier for sales helpers who sell more than 10 plants in a month",
+      "should_trigger": true,
+      "rationale": "Modifies helper commission/profit calculation logic"
+    },
+    {
+      "id": "na-pos-2",
+      "prompt": "Allow tracking transport and delivery fuel as bulk expenses deducted from Business Net Profit",
+      "should_trigger": true,
+      "rationale": "Modifies bulk supply categories and Business Net Profit formula"
+    },
+    {
+      "id": "na-pos-3",
+      "prompt": "Add a new IndexedDB store for customer credit balances and include it in JSON backup/restore",
+      "should_trigger": true,
+      "rationale": "Modifies IndexedDB schema and JSON backup migration"
+    },
+    {
+      "id": "na-pos-4",
+      "prompt": "Update CSV export to include helper payout history",
+      "should_trigger": true,
+      "rationale": "Modifies CSV export (must keep formula injection neutralization)"
+    },
+    {
+      "id": "na-pos-5",
+      "prompt": "Change how partial refunds affect helper balances and owner profit",
+      "should_trigger": true,
+      "rationale": "Directly modifies sale accounting and helper ledger"
+    },
+    {
+      "id": "na-neg-1",
+      "prompt": "Make the plant card image taller on iPad landscape view",
+      "should_trigger": false,
+      "rationale": "Pure UI layout change (pwa-mobile-ux)"
+    },
+    {
+      "id": "na-neg-2",
+      "prompt": "Deploy the latest dist build to Netlify",
+      "should_trigger": false,
+      "rationale": "Deployment task (deploy-pwa)"
+    },
+    {
+      "id": "na-neg-3",
+      "prompt": "Run the full release verification gate across mobile, tablet, and desktop",
+      "should_trigger": false,
+      "rationale": "Release gate task (release-check)"
+    },
+    {
+      "id": "na-neg-4",
+      "prompt": "Update the WhatsApp share card header color and font size",
+      "should_trigger": false,
+      "rationale": "Visual card design (pwa-mobile-ux)"
+    },
+    {
+      "id": "na-neg-5",
+      "prompt": "Update README instructions for installing the app on iPhone",
+      "should_trigger": false,
+      "rationale": "Documentation update unrelated to accounting"
+    }
+  ]
+}

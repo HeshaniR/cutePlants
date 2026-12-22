@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.62"
+        android:scaleY="0.62"
+        android:translateX="16.8"
+        android:translateY="16.8">
+        <!-- Left leaf -->
+        <path
+            android:fillColor="#8CD4A9"
+            android:pathData="M60,68 C52,47 34,38 28,46 C22,54 40,66 57,68 Z" />
+        <!-- Right leaf -->
+        <path
+            android:fillColor="#6EC292"
+            android:pathData="M60,68 C68,47 86,38 92,46 C98,54 80,66 63,68 Z" />
+        <!-- Center tall sprout -->
+        <path
+            android:fillColor="#DDF3E6"
+            android:pathData="M60,68 C51,44 52,24 60,18 C68,24 69,44 60,68 Z" />
+        <!-- Tiny flower bud -->
+        <path
+            android:fillColor="#F59E84"
+            android:pathData="M56,16 A3.5,3.5 0 1,0 56,23 A3.5,3.5 0 1,0 56,16 Z" />
+        <path
+            android:fillColor="#F59E84"
+            android:pathData="M64,16 A3.5,3.5 0 1,0 64,23 A3.5,3.5 0 1,0 64,16 Z" />
+        <path
+            android:fillColor="#F9B49D"
+            android:pathData="M60,12 A3.5,3.5 0 1,0 60,19 A3.5,3.5 0 1,0 60,12 Z" />
+        <path
+            android:fillColor="#FDE68A"
+            android:pathData="M60,18 A2.6,2.6 0 1,0 60,23.2 A2.6,2.6 0 1,0 60,18 Z" />
+        <!-- Terracotta pot rim -->
+        <path
+            android:fillColor="#DC8368"
+            android:pathData="M34.5,64 H85.5 C88.5,64 91,66.5 91,69.5 C91,72.5 88.5,75 85.5,75 H34.5 C31.5,75 29,72.5 29,69.5 C29,66.5 31.5,64 34.5,64 Z" />
+        <!-- Terracotta pot body -->
+        <path
+            android:fillColor="#C86D51"
+            android:pathData="M34,74 H86 L79,103 C78.2,106.5 75.5,108 72,108 H48 C44.5,108 41.8,106.5 41,103 L34,74 Z" />
+        <!-- Rosy cheeks -->
+        <path
+            android:fillColor="#F4A28C"
+            android:pathData="M41,91 A4,2.5 0 1,0 49,91 A4,2.5 0 1,0 41,91 Z" />
+        <path
+            android:fillColor="#F4A28C"
+            android:pathData="M71,91 A4,2.5 0 1,0 79,91 A4,2.5 0 1,0 71,91 Z" />
+        <!-- Eyes -->
+        <path
+            android:fillColor="#2C1A14"
+            android:pathData="M47,85.5 A3,3 0 1,0 53,85.5 A3,3 0 1,0 47,85.5 Z" />
+        <path
+            android:fillColor="#2C1A14"
+            android:pathData="M67,85.5 A3,3 0 1,0 73,85.5 A3,3 0 1,0 67,85.5 Z" />
+        <!-- Smile -->
+        <path
+            android:pathData="M55,92 Q60,97 65,92"
+            android:strokeColor="#2C1A14"
+            android:strokeWidth="2.8"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

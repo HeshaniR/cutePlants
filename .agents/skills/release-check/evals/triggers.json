@@ -1,0 +1,66 @@
+{
+  "skill": "release-check",
+  "description": "Trigger evaluation dataset for release-check skill",
+  "cases": [
+    {
+      "id": "rc-pos-1",
+      "prompt": "Run a full release check before we ship this version of CutePlants",
+      "should_trigger": true,
+      "rationale": "Explicit release check request"
+    },
+    {
+      "id": "rc-pos-2",
+      "prompt": "Is the app ready to ship? Verify tests, CSP security headers, bundle size, and mobile/tablet views.",
+      "should_trigger": true,
+      "rationale": "Full ship-readiness audit across all quality gates"
+    },
+    {
+      "id": "rc-pos-3",
+      "prompt": "Do a pre-deploy verification of CutePlants across mobile, tablet, and desktop",
+      "should_trigger": true,
+      "rationale": "Pre-deploy multi-viewport verification"
+    },
+    {
+      "id": "rc-pos-4",
+      "prompt": "Check our quality gate before publishing the new build",
+      "should_trigger": true,
+      "rationale": "Quality gate pre-release check"
+    },
+    {
+      "id": "rc-pos-5",
+      "prompt": "Verify the production build artifacts, service worker, CSP, and all tests pass",
+      "should_trigger": true,
+      "rationale": "Matches production artifact + full test verification procedure"
+    },
+    {
+      "id": "rc-neg-1",
+      "prompt": "How is the sales helper commission calculated?",
+      "should_trigger": false,
+      "rationale": "Belongs to nursery-accounting, not release-check"
+    },
+    {
+      "id": "rc-neg-2",
+      "prompt": "Deploy the app to Netlify and bump the service worker cache",
+      "should_trigger": false,
+      "rationale": "Belongs to deploy-pwa"
+    },
+    {
+      "id": "rc-neg-3",
+      "prompt": "Add a watering reminder field to the plant form",
+      "should_trigger": false,
+      "rationale": "Feature implementation, not release verification"
+    },
+    {
+      "id": "rc-neg-4",
+      "prompt": "Change the button color on the Home tab to dark green",
+      "should_trigger": false,
+      "rationale": "UI styling edit (pwa-mobile-ux)"
+    },
+    {
+      "id": "rc-neg-5",
+      "prompt": "Run only profit.test.ts while I debug a rounding issue",
+      "should_trigger": false,
+      "rationale": "Quick targeted unit test during active coding"
+    }
+  ]
+}

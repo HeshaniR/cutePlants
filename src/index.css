@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-top: env(safe-area-inset-top, 0px);
+  }
+
+  html,
+  body {
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+.pt-safe {
+  padding-top: var(--safe-top);
+}
+
+.pb-safe {
+  padding-bottom: calc(5.5rem + var(--safe-bottom));
+}
+
+.nav-safe {
+  padding-bottom: calc(0.5rem + var(--safe-bottom));
+}
+
+/* Smooth hide scrollbars on horizontal filter chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Cute interactive animations */
+@keyframes cute-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes cute-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-6px) scale(1.06); }
+  65% { transform: translateY(0) scale(0.97); }
+}
+
+@keyframes cute-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg) scale(1.05); }
+  55% { transform: rotate(8deg) scale(1.05); }
+  80% { transform: rotate(-4deg); }
+}
+
+@keyframes cute-twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes cute-petal-fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.9);
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift, 24px), 92vh, 0) rotate(320deg) scale(0.6);
+  }
+}
+
+@keyframes cute-pop-in {
+  0% { opacity: 0; transform: translateY(6px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cute-sway {
+  animation: cute-sway 3.6s ease-in-out infinite;
+}
+
+.animate-cute-bounce {
+  animation: cute-bounce 0.65s ease-in-out 2;
+}
+
+.animate-cute-wiggle {
+  animation: cute-wiggle 0.55s ease-in-out;
+}
+
+.animate-cute-twinkle {
+  animation: cute-twinkle 1.4s ease-in-out infinite;
+}
+
+.animate-cute-petal {
+  animation: cute-petal-fall 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-cute-pop {
+  animation: cute-pop-in 0.22s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cute-sway,
+  .animate-cute-bounce,
+  .animate-cute-wiggle,
+  .animate-cute-twinkle,
+  .animate-cute-petal,
+  .animate-cute-pop {
+    animation: none !important;
+  }
+}

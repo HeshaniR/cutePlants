@@ -1,0 +1,33 @@
+{
+  "skill": "release-check",
+  "evals": [
+    {
+      "id": "rc-eval-1",
+      "prompt": "Run a full release check on CutePlants and report whether it is safe to publish.",
+      "expected_steps": [
+        "Execute npm.cmd test and confirm 0 failures",
+        "Execute npm.cmd run build and confirm tsc --noEmit and vite build succeed",
+        "Run node .agents/skills/release-check/scripts/verify-release.mjs",
+        "Execute Playwright responsive E2E tests (mobile, tablet, desktop)"
+      ],
+      "assertions": [
+        "Vitest suite passes with 0 failed tests",
+        "verify-release.mjs confirms production CSP header, manifest, sw.js cache name, and entry gzip <= 110 kB",
+        "Responsive E2E checks cover Mobile (390x844), Tablet (768x1024), and Desktop (1280x800)",
+        "Final report includes clear pass/fail summary per gate"
+      ]
+    },
+    {
+      "id": "rc-eval-2",
+      "prompt": "Check if a recent change broke our CSP header or inflated the initial JS bundle.",
+      "expected_steps": [
+        "Build production bundle with npm.cmd run build",
+        "Run node .agents/skills/release-check/scripts/verify-release.mjs"
+      ],
+      "assertions": [
+        "Checks dist/index.html for Content-Security-Policy with script-src 'self'",
+        "Reports measured gzip size of dist/assets/index-*.js against the 110 kB budget"
+      ]
+    }
+  ]
+}

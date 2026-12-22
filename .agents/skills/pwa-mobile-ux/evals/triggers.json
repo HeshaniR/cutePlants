@@ -1,0 +1,66 @@
+{
+  "skill": "pwa-mobile-ux",
+  "description": "Trigger evaluation dataset for pwa-mobile-ux skill",
+  "cases": [
+    {
+      "id": "ux-pos-1",
+      "prompt": "Add a new Plant Care Notes modal and make sure it looks great on mobile and tablet",
+      "should_trigger": true,
+      "rationale": "Creating a new modal with responsive mobile/tablet layout"
+    },
+    {
+      "id": "ux-pos-2",
+      "prompt": "Improve the WhatsApp shareable plant card design to show pot size more prominently",
+      "should_trigger": true,
+      "rationale": "Modifies WhatsApp plant card layout"
+    },
+    {
+      "id": "ux-pos-3",
+      "prompt": "Fix spacing and touch target sizes on the Supplies tab for small Android phones",
+      "should_trigger": true,
+      "rationale": "Mobile UX and touch target adjustment"
+    },
+    {
+      "id": "ux-pos-4",
+      "prompt": "Add a dark-green summary card for low-stock supplies on the Home screen",
+      "should_trigger": true,
+      "rationale": "New visual component following CutePlants design system"
+    },
+    {
+      "id": "ux-pos-5",
+      "prompt": "Ensure all modals have proper accessibility roles and smooth tablet layouts",
+      "should_trigger": true,
+      "rationale": "Modal accessibility and tablet responsive design"
+    },
+    {
+      "id": "ux-neg-1",
+      "prompt": "Change the sales commission calculation from net profit to gross profit",
+      "should_trigger": false,
+      "rationale": "Pure accounting logic (nursery-accounting)"
+    },
+    {
+      "id": "ux-neg-2",
+      "prompt": "Bump the service worker version and deploy dist to Netlify",
+      "should_trigger": false,
+      "rationale": "Deployment task (deploy-pwa)"
+    },
+    {
+      "id": "ux-neg-3",
+      "prompt": "Run the full pre-release audit across tests, CSP, and Playwright",
+      "should_trigger": false,
+      "rationale": "Release gate (release-check)"
+    },
+    {
+      "id": "ux-neg-4",
+      "prompt": "Check why JSON backup restore strips invalid photo URLs",
+      "should_trigger": false,
+      "rationale": "Security/storage logic (nursery-accounting)"
+    },
+    {
+      "id": "ux-neg-5",
+      "prompt": "Benchmark buildHelperLedger with 1,000 plants",
+      "should_trigger": false,
+      "rationale": "Algorithmic performance benchmark"
+    }
+  ]
+}
